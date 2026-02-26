@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recurso Hipermedia - Nomenclatura Inorgánica 8°</title>
+<style>
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#a8e6cf; /* Verde menta */
+color:#333;
+}
+header{
+background:#004d40; /* Verde oscuro */
+color:white;
+padding:15px;
+text-align:center;
+}
+nav{
+display:flex;
+justify-content:center;
+background:#b2dfdb; /* Verde claro */
+padding:10px;
+flex-wrap:wrap;
+}
+nav button{
+margin:5px;
+padding:10px 15px;
+border:none;
+background:#004d40;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+section{
+padding:20px;
+max-width:900px;
+margin:auto;
+}
+.accordion{
+background:#b2dfdb;
+margin:10px 0;
+padding:10px;
+cursor:pointer;
+border-radius:5px;
+font-weight:bold;
+}
+.panel{
+display:none;
+padding:10px;
+background:white;
+border-left:4px solid #004d40;
+}
+.flashcard-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+.card{
+width:150px;
+height:150px;
+perspective:1000px;
+}
+.card-inner{
+position:relative;
+width:100%;
+height:100%;
+text-align:center;
+transition: transform 0.6s;
+transform-style: preserve-3d;
+}
+.card:hover .card-inner{
+transform: rotateY(180deg);
+}
+.card-front, .card-back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:10px;
+box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+.card-front{
+background:#004d40;
+color:white;
+}
+.card-back{
+background:#00bfa5;
+color:white;
+transform: rotateY(180deg);
+}
+.simulator{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+.quiz{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 8px rgba(0,0,0,0.2);
+margin-top:20px;
+}
+.feedback{
+margin-top:10px;
+font-weight:bold;
+}
+@media(max-width:600px){
+.flashcard-container{
+flex-direction:column;
+align-items:center;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Nomenclatura Inorgánica - 8° Grado</h1>
+<p>Recurso Educativo Digital Interactivo</p>
+</header>
+
+<nav>
+<button onclick="showSection('leccion1')">Lección 1</button>
+<button onclick="showSection('leccion2')">Lección 2</button>
+<button onclick="showSection('flashcards')">Flashcards</button>
+<button onclick="showSection('simulador')">Simulador</button>
+<button onclick="showSection('quiz')">Autoevaluación</button>
+</nav>
+
+<section id="leccion1">
+<h2>Lección 1: Compuestos Inorgánicos</h2>
+<div class="accordion">Óxidos</div>
+<div class="panel">
+<p>Los óxidos son compuestos formados por oxígeno y otro elemento. Ejemplo: CO₂ (dióxido de carbono).</p>
+</div>
+<div class="accordion">Hidruros</div>
+<div class="panel">
+<p>Los hidruros contienen hidrógeno y otro elemento. Ejemplo: NaH (hidruro de sodio).</p>
+</div>
+<div class="accordion">Ácidos</div>
+<div class="panel">
+<p>Los ácidos inorgánicos liberan H⁺ en solución acuosa. Ejemplo: HCl (ácido clorhídrico).</p>
+</div>
+</section>
+
+<section id="leccion2" style="display:none">
+<h2>Lección 2: Sales y Nomenclatura</h2>
+<div class="accordion">Sales</div>
+<div class="panel">
+<p>Compuestos formados por la unión de un ácido y una base. Ejemplo: NaCl (cloruro de sodio).</p>
+</div>
+<div class="accordion">Nomenclatura IUPAC</div>
+<div class="panel">
+<p>Se nombra indicando primero el catión y luego el anión, usando prefijos y sufijos según el tipo de compuesto.</p>
+</div>
+<div class="accordion">Ejemplos prácticos</div>
+<div class="panel">
+<p>CO → Monóxido de carbono, NO₂ → Dióxido de nitrógeno, FeCl₃ → Cloruro férrico</p>
+</div>
+</section>
+
+<section id="flashcards" style="display:none">
+<h2>Flashcards Interactivas</h2>
+<div class="flashcard-container">
+<div class="card"><div class="card-inner"><div class="card-front">NaCl</div><div class="card-back">Cloruro de sodio</div></div></div>
+<div class="card"><div class="card-inner"><div class="card-front">H₂O</div><div class="card-back">Óxido de hidrógeno</div></div></div>
+<div class="card"><div class="card-inner"><div class="card-front">CO₂</div><div class="card-back">Dióxido de carbono</div></div></div>
+<div class="card"><div class="card-inner"><div class="card-front">FeCl₃</div><div class="card-back">Cloruro férrico</div></div></div>
+<div class="card"><div class="card-inner"><div class="card-front">HCl</div><div class="card-back">Ácido clorhídrico</div></div></div>
+<div class="card"><div class="card-inner"><div class="card-front">NH₃</div><div class="card-back">Amoníaco</div></div></div>
+</div>
+</section>
+
+<section id="simulador" style="display:none">
+<h2>Simulador: Formando Compuestos</h2>
+<div class="simulator">
+<p>Selecciona un catión y un anión para formar la fórmula:</p>
+<label>Catión:</label>
+<select id="cation" onchange="simularCompuesto()">
+<option value="Na">Na⁺</option>
+<option value="Fe">Fe³⁺</option>
+<option value="H">H⁺</option>
+</select>
+<label>Anión:</label>
+<select id="anion" onchange="simularCompuesto()">
+<option value="Cl">Cl⁻</option>
+<option value="O">O²⁻</option>
+<option value="N">N³⁻</option>
+</select>
+<p id="simResult"></p>
+</div>
+</section>
+
+<section id="quiz" style="display:none">
+<h2>Autoevaluación</h2>
+<div class="quiz">
+
+<p>1. ¿Cuál es la fórmula del cloruro férrico?</p>
+<button onclick="checkAnswer(1,true)">FeCl₃</button>
+<button onclick="checkAnswer(1,false)">FeCl₂</button>
+<div id="feedback1" class="feedback"></div>
+
+<p>2. ¿H₂O es un:</p>
+<button onclick="checkAnswer(2,true)">Óxido</button>
+<button onclick="checkAnswer(2,false)">Ácido</button>
+<div id="feedback2" class="feedback"></div>
+
+<p>3. Fórmula del ácido clorhídrico:</p>
+<button onclick="checkAnswer(3,true)">HCl</button>
+<button onclick="checkAnswer(3,false)">ClH</button>
+<div id="feedback3" class="feedback"></div>
+
+<p>4. NH₃ se llama:</p>
+<button onclick="checkAnswer(4,true)">Amoníaco</button>
+<button onclick="checkAnswer(4,false)">Ácido nítrico</button>
+<div id="feedback4" class="feedback"></div>
+
+<p>5. ¿Qué representa un catión?</p>
+<button onclick="checkAnswer(5,true)">Ion con carga positiva</button>
+<button onclick="checkAnswer(5,false)">Ion con carga negativa</button>
+<div id="feedback5" class="feedback"></div>
+
+<p>6. CO₂ se llama:</p>
+<button onclick="checkAnswer(6,true)">Dióxido de carbono</button>
+<button onclick="checkAnswer(6,false)">Monóxido de carbono</button>
+<div id="feedback6" class="feedback"></div>
+
+</div>
+</section>
+
+<script>
+function showSection(id){
+document.querySelectorAll("section").forEach(sec=>sec.style.display="none");
+document.getElementById(id).style.display="block";
+}
+document.querySelectorAll(".accordion").forEach(acc=>{
+acc.addEventListener("click", function(){
+this.nextElementSibling.style.display=
+this.nextElementSibling.style.display==="block"?"none":"block";
+});
+});
+
+// Simulador
+function simularCompuesto(){
+let cat = document.getElementById("cation").value;
+let an = document.getElementById("anion").value;
+let formula = "";
+
+if(cat=="Na" && an=="Cl"){formula="NaCl";}
+else if(cat=="Fe" && an=="Cl"){formula="FeCl₃";}
+else if(cat=="H" && an=="Cl"){formula="HCl";}
+else if(cat=="Na" && an=="O"){formula="Na₂O";}
+else{formula=cat+an;}
+
+document.getElementById("simResult").innerText="Fórmula resultante: "+formula;
+}
+
+// Quiz
+function checkAnswer(num,correct){
+let feedback=document.getElementById("feedback"+num);
+if(correct){
+feedback.innerHTML="✅ Correcto. ¡Buen trabajo!";
+feedback.style.color="green";
+}else{
+feedback.innerHTML="❌ Retroalimentación pedagógica: revisa el concepto de nomenclatura.";
+feedback.style.color="red";
+}
+}
+</script>
+
+</body>
+</html>
